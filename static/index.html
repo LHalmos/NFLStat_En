@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFL Stat</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='15' ry='9' fill='%238a4b24' transform='rotate(-35 16 16)'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <h1>NFL Stat</h1>
+    <span id="fresh" class="muted"></span>
+    <button id="refresh" class="btn">Update data</button>
+    <button id="pdf" class="btn">Save as PDF</button>
+    <button id="theme" class="btn" aria-label="Light or dark theme">Theme</button>
+  </div>
+  <form id="filters" class="filters">
+    <label>Season <select id="f-season"></select></label>
+    <label>Phase <select id="f-type"><option value="REG">Regular season</option><option value="POST">Playoffs</option><option value="ALL">All</option></select></label>
+    <label>Week <span class="pair"><select id="f-w1" aria-label="First week"></select>–<select id="f-w2" aria-label="Last week"></select></span></label>
+    <label>Venue <select id="f-loc"><option value="all">All</option><option value="home">Home</option><option value="away">Away</option></select></label>
+    <label>Scrambles <select id="f-scr"><option value="pass">count as passes</option><option value="run">count as runs</option></select></label>
+    <label class="chk"><input type="checkbox" id="f-gar"> Exclude garbage time</label>
+  </form>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<div id="ph"></div>
+<main id="main" aria-live="polite"></main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# downloaded data and the single-file version built from it
+data/
+NFL-Stat-EN.html
